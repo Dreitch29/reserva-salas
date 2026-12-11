@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva de Salas de Estudio</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#formulario-reserva">Nueva reserva</a></li>
+        <li><a href="#resumen-panel">Resumen</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Reserva una sala de estudio</h1>
+    <p class="subtitulo">Completa los datos para registrar tu horario. Todos los campos son obligatorios.</p>
+
+    <div class="layout-principal">
+      <section aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Datos de la reserva</h2>
+
+        <form id="booking-form" class="booking-form" novalidate>
+          <!-- Selección de sede / sala -->
+          <div class="campo">
+            <label for="room">Sala de estudio</label>
+            <select id="room" name="room" required aria-describedby="room-error">
+              <option value="">Selecciona una sala...</option>
+              <option value="Sala A-101 (4 personas)">Sala A-101 (4 personas)</option>
+              <option value="Sala B-204 (6 personas)">Sala B-204 (6 personas)</option>
+              <option value="Sala C-302 (8 personas)">Sala C-302 (8 personas)</option>
+            </select>
+            <p id="room-error" class="mensaje-error"></p>
+          </div>
+
+          <!-- Fecha (se bloquean fechas pasadas por JS) -->
+          <div class="campo">
+            <label for="date">Fecha</label>
+            <input id="date" name="date" type="date" required aria-describedby="date-error" />
+            <p id="date-error" class="mensaje-error"></p>
+          </div>
+
+          <!-- Horarios con controles nativos operables por teclado -->
+          <fieldset class="campo campo-completo">
+            <legend>Horarios disponibles</legend>
+            <div class="grupo-horarios">
+              <label class="opcion-horario">
+                <input type="radio" name="time" value="09:00 - 11:00" required />
+                09:00 - 11:00
+              </label>
+              <label class="opcion-horario">
+                <input type="radio" name="time" value="11:00 - 13:00" />
+                11:00 - 13:00
+              </label>
+              <label class="opcion-horario">
+                <input type="radio" name="time" value="15:00 - 17:00" />
+                15:00 - 17:00
+              </label>
+            </div>
+            <p id="time-error" class="mensaje-error"></p>
+          </fieldset>
+
+          <!-- Correo institucional con validación accesible -->
+          <div class="campo campo-completo">
+            <label for="email">Correo electrónico</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="ejemplo: ana@correo.edu.pe"
+              required
+              aria-invalid="false"
+              aria-describedby="email-error"
+            />
+            <p id="email-error" class="mensaje-error"></p>
+          </div>
+
+          <!-- Acciones principales -->
+          <div class="acciones campo-completo">
+            <button type="submit" class="btn-primario">Confirmar reserva</button>
+            <button type="button" id="btn-limpiar" class="btn-secundario">Limpiar selección</button>
+            <button type="button" id="btn-repetir" class="btn-secundario" hidden>
+              Repetir última reserva
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel de reconocimiento (resumen en vivo y estado) -->
+      <section id="resumen-panel" class="panel-resumen" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen de tu selección</h2>
+        <ul class="lista-resumen">
+          <li><strong>Sala:</strong> <span id="resumen-sala">Sin seleccionar</span></li>
+          <li><strong>Fecha:</strong> <span id="resumen-fecha">Sin seleccionar</span></li>
+          <li><strong>Horario:</strong> <span id="resumen-horario">Sin seleccionar</span></li>
+          <li><strong>Correo:</strong> <span id="resumen-correo">Sin ingresar</span></li>
+        </ul>
+
+        <!-- Región viva para anunciar cambios a lectores de pantalla -->
+        <p id="booking-status" class="estado-reserva" role="status"></p>
+
+        <button type="button" id="btn-cancelar" class="btn-peligro" hidden>
+          Cancelar reserva confirmada
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Prototipo académico de demostración: las reservas son simuladas en el navegador y no se conectan a un servidor real.</p>
+  </footer>
+</body>
+</html>
